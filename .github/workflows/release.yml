@@ -1,0 +1,56 @@
+name: Release
+
+"on":
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build and release
+        required: true
+        default: v1.0.0
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+            binary: build/langplayer-whisper-plugin
+          - os: windows-latest
+            platform: windows
+            binary: build/Release/langplayer-whisper-plugin.exe
+          - os: macos-latest
+            platform: macos
+            binary: build/langplayer-whisper-plugin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Package
+        shell: bash
+        run: |
+          test -f "${{ matrix.binary }}" || find build -name 'langplayer-whisper-plugin*' -type f -print
+          python make_release.py "${{ matrix.platform }}"
+          mkdir -p dist
+          mv "langplayer-whisper-plugin-${{ matrix.platform }}.zip" dist/
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          files: dist/*.zip
