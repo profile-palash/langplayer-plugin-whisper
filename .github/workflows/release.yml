@@ -33,7 +33,7 @@ jobs:
           - os: windows-2022
             platform: windows
             binary: build/Release/langplayer-whisper-plugin.exe
-          - os: macos-14
+          - os: macos-latest
             platform: macos
             binary: build/langplayer-whisper-plugin
     steps:
