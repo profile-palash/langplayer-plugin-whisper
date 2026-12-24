@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "downloads": {
-    "linux": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.0/langplayer-whisper-plugin-linux.zip",
-    "windows": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.0/langplayer-whisper-plugin-windows.zip",
-    "macos": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.0/langplayer-whisper-plugin-macos.zip"
+    "linux": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-linux.zip",
+    "windows": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-windows.zip",
+    "macos": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-macos.zip"
   }
 }
