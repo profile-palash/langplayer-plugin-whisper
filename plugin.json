@@ -1,0 +1,13 @@
+{
+  "id": "whisper",
+  "name": "Speech add-on (Whisper)",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "type": "speech",
+  "hosts": [],
+  "entry": {
+    "type": "executable",
+    "file": "langplayer-whisper-plugin"
+  },
+  "updateUrl": "https://raw.githubusercontent.com/profile-palash/langplayer-plugin-whisper/main/latest.json"
+}
