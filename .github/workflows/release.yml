@@ -1,14 +1,14 @@
 name: Release
 
+# Only a version tag (or a manual dispatch for a tag) builds and publishes
+# release assets. Pushing latest.json to main must never rebuild or replace
+# already-published assets: their SHA-256 values are pinned in latest.json,
+# and a rebuilt zip would silently stop matching them.
+
 "on":
   push:
     tags:
       - "v*"
-    branches:
-      - main
-    paths:
-      - latest.json
-      - plugin.json
   workflow_dispatch:
     inputs:
       tag:
@@ -33,16 +33,16 @@ jobs:
           - os: windows-2022
             platform: windows
             binary: build/Release/langplayer-whisper-plugin.exe
-          - os: macos-latest
+          - os: macos-15
             platform: macos
             binary: build/langplayer-whisper-plugin
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.x"
+          python-version: "3.12"
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - name: Build
@@ -65,7 +65,7 @@ jobs:
           mkdir -p dist
           mv "langplayer-whisper-plugin-${{ matrix.platform }}.zip" dist/
       - name: Upload release asset
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.1' }}
           files: dist/*.zip

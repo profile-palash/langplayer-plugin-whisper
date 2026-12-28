@@ -2,3 +2,4 @@ build/
 *.bin
 *.raw
 *.zip
+__pycache__/
