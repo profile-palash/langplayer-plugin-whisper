@@ -4,5 +4,10 @@
     "linux": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-linux.zip",
     "windows": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-windows.zip",
     "macos": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-macos.zip"
+  },
+  "sha256s": {
+    "linux": "84928d1aea2c2bddb07a3566217b5ac2cdd6c9bf97a155c273f99cea44c1c53c",
+    "windows": "b22482b7d2964a125b3715d5c0ea829831bee11388f116ec656d22954b0a119e",
+    "macos": "e0b1e819d9594b44c777be41c6494d11acd7d1ef4715b86c17aabb38c51dfe76"
   }
 }
