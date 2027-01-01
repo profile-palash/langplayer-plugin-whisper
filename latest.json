@@ -1,13 +1,13 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "downloads": {
-    "linux": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-linux.zip",
-    "windows": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-windows.zip",
-    "macos": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.1/langplayer-whisper-plugin-macos.zip"
+    "linux": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.2/langplayer-whisper-plugin-linux.zip",
+    "macos": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.2/langplayer-whisper-plugin-macos.zip",
+    "windows": "https://github.com/profile-palash/langplayer-plugin-whisper/releases/download/v1.0.2/langplayer-whisper-plugin-windows.zip"
   },
   "sha256s": {
-    "linux": "84928d1aea2c2bddb07a3566217b5ac2cdd6c9bf97a155c273f99cea44c1c53c",
-    "windows": "b22482b7d2964a125b3715d5c0ea829831bee11388f116ec656d22954b0a119e",
-    "macos": "e0b1e819d9594b44c777be41c6494d11acd7d1ef4715b86c17aabb38c51dfe76"
+    "linux": "9bf5335cab200a1bb97293a2f435c2b600410f28b1a547e4dad07a338dd42112",
+    "macos": "cd0f362a131176b3a12d5a17a9107970f0497731d0ac268f6345c3fafbd40bc3",
+    "windows": "35f9b91d8545617178ba0028078f65c64cf66270e0b04690d2715516a955dfd9"
   }
 }
