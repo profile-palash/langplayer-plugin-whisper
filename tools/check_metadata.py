@@ -71,8 +71,22 @@ def main():
     errors += check_models(json.loads((ROOT / "models.json").read_text()))
     plugin = json.loads((ROOT / "plugin.json").read_text())
     latest = json.loads((ROOT / "latest.json").read_text())
-    if plugin.get("version") != latest.get("version"):
-        errors.append("plugin.json and latest.json versions differ")
+    # plugin.json may be one patch ahead of latest.json between merging a
+    # release bump and publishing its assets; latest.json is then updated
+    # from the published asset digests. It must never be behind.
+    def _vt(v):
+        return tuple(int(p) for p in v.split("."))
+    if _vt(plugin.get("version", "0.0.0")) < _vt(latest.get("version", "0.0.0")):
+        errors.append("plugin.json version is behind latest.json")
+    catalogue = (plugin.get("modelCatalogue") or {}).get("models") or []
+    models = {x["id"]: x for x in json.loads((ROOT / "models.json").read_text())["models"]}
+    if [x.get("id") for x in catalogue] != list(models):
+        errors.append("plugin.json modelCatalogue does not match models.json")
+    for entry in catalogue:
+        source = models.get(entry.get("id")) or {}
+        for key in ("file", "url", "size", "sha256"):
+            if entry.get(key) != source.get(key):
+                errors.append(f"modelCatalogue {entry.get('id')}: {key} differs from models.json")
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

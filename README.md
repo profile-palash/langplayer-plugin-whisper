@@ -69,3 +69,10 @@ model weights are MIT (OpenAI).
    every package it installs. Commit that `latest.json` to `main`.
 3. `python3 tools/check_metadata.py` validates `latest.json` and
    `models.json` offline; CI runs it on every push and pull request.
+
+## Add-on contract
+
+`plugin.json` declares this add-on's category, capabilities,
+languages/hosts, sign-in needs, setup and settings schema version 2
+for LangPlayer's pluggable add-on core. The older fields stay, so
+LangPlayer 0.1.16 keeps working with it.
