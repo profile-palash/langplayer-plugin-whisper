@@ -109,5 +109,5 @@
   },
   "type": "speech",
   "updateUrl": "https://raw.githubusercontent.com/profile-palash/langplayer-plugin-whisper/main/latest.json",
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

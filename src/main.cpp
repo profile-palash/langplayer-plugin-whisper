@@ -53,7 +53,7 @@ int main(int argc, char **argv) {
             return argv[++i];
         };
         if (a == "--help" || a == "-h") { usage(stdout); return 0; }
-        else if (a == "--version") { std::printf("langplayer-whisper-plugin 1.0.2 (whisper.cpp v1.7.5)\n"); return 0; }
+        else if (a == "--version") { std::printf("langplayer-whisper-plugin 1.0.3 (whisper.cpp v1.7.5)\n"); return 0; }
         else if (a == "--model") model = need("--model");
         else if (a == "--pcm") pcm_path = need("--pcm");
         else if (a == "--language") language = need("--language");
