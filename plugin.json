@@ -19,7 +19,7 @@
     "file": "langplayer-whisper-plugin",
     "type": "executable"
   },
-  "help": "Create subtitles on this computer when a video has none. Nothing is uploaded.",
+  "help": "Makes subtitles on this computer when a video has none. Nothing is uploaded.",
   "homepage": "https://github.com/profile-palash/langplayer-plugin-whisper",
   "hosts": [],
   "id": "whisper",
@@ -36,7 +36,7 @@
         "default": false,
         "file": "ggml-tiny-q5_1.bin",
         "id": "tiny",
-        "label": "Tiny (fastest)",
+        "label": "Fast, 32 MB. Quickest, less accurate.",
         "languages": [
           "*"
         ],
@@ -48,7 +48,7 @@
         "default": true,
         "file": "ggml-base-q5_1.bin",
         "id": "base",
-        "label": "Base (good everyday choice)",
+        "label": "Good, 60 MB. The usual choice.",
         "languages": [
           "*"
         ],
@@ -60,7 +60,7 @@
         "default": false,
         "file": "ggml-small-q5_1.bin",
         "id": "small",
-        "label": "Small (better accuracy)",
+        "label": "Better, 190 MB. Slower, more accurate.",
         "languages": [
           "*"
         ],
@@ -72,7 +72,7 @@
         "default": false,
         "file": "ggml-medium-q5_0.bin",
         "id": "medium",
-        "label": "Medium (best accuracy here)",
+        "label": "Best, 539 MB. Slowest, most accurate.",
         "languages": [
           "*"
         ],
@@ -82,7 +82,7 @@
       }
     ]
   },
-  "name": "Make subtitles from speech (Whisper)",
+  "name": "Make subtitles from speech",
   "permissions": [],
   "replaces": [],
   "settings": [],
